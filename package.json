@@ -47,7 +47,9 @@
     "input-otp": "1.4.2",
     "jszip": "^3.10.1",
     "lucide-react": "0.487.0",
+    "react": "18.3.1",
     "react-day-picker": "8.10.1",
+    "react-dom": "18.3.1",
     "react-hook-form": "7.55.0",
     "react-markdown": "^10.1.0",
     "react-resizable-panels": "^4.7.0",
@@ -63,26 +65,14 @@
     "zod": "^4.2.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.12",
+    "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-react": "4.7.0",
-    "tailwindcss": "4.1.12",
-    "vite": "6.3.5"
-  },
-  "peerDependencies": {
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    }
+    "tailwindcss": "4.3.5",
+    "vite": "6.4.6"
   },
   "pnpm": {
     "overrides": {
-      "vite": "6.3.5"
+      "vite": "6.4.6"
     }
   }
 }

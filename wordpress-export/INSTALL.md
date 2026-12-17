@@ -8,7 +8,7 @@ This guide details how to install the Die Papier FSE theme and block plugin on y
 
 - **WordPress 6.9+** (FSE, Interactivity API, theme.json v3)
 - **PHP 8.2+**
-- **Node.js 18+** and **npm** (for building the block plugin)
+- **Node.js 22+** and **npm** (for building the block plugin)
 - **WooCommerce** (optional, for e-commerce/subscription features)
 
 ---
