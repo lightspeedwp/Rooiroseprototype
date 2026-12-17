@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/wordpress-export"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/wordpress-export/plugins/die-papier-blocks"
+    schedule:
+      interval: "weekly"
