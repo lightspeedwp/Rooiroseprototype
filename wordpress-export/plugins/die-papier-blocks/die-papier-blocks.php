@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Die Papier Blocks
  * Description: Custom Gutenberg blocks and functionality for Die Papier.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Die Papier Development Team
  * Text Domain: die-papier-blocks
  * Requires at least: 6.9
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Define Constants
 define( 'DP_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DP_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
-define( 'DP_BLOCKS_VERSION', '1.0.1' );
+define( 'DP_BLOCKS_VERSION', '1.0.2' );
 
 /**
  * Register the "die-papier" block category.
