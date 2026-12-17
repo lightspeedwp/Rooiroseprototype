@@ -16,7 +16,7 @@ if (iframeFlags.some(flag => flag === true)) {
     __BLOCK_VITE_SCRIPT__: (window as any).__BLOCK_VITE_SCRIPT__,
     __NO_REACT__: (window as any).__NO_REACT__
   });
-  throw new Error('[v11.13] React execution blocked - Figma iframe mode');
+  throw new Error('[v11.13] React execution aborted - Figma iframe mode');
 }
 
 // Direct iframe detection (secondary check)
@@ -30,7 +30,7 @@ const isIframe = (() => {
 
 if (isIframe) {
   console.log('[Main v11.13] ABORT - Direct iframe detection');
-  throw new Error('[v11.13] Cannot execute React in iframe');
+  throw new Error('[v11.13] React execution aborted - cannot run in iframe');
 }
 
 // Safe to import React

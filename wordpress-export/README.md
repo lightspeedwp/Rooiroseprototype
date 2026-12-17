@@ -80,7 +80,7 @@ This folder contains the complete source code for the "Die Papier" WordPress sit
 *   **WooCommerce Memberships**: Required for access control.
 *   **Secure Custom Fields (SCF) / ACF Pro**: Required for CPT meta fields.
 *   **The SEO Framework**: Recommended for SEO.
-*   **Node.js 18+**: Required for building blocks and running the content export script.
+*   **Node.js 22+**: Required for building blocks and running the content export script.
 
 ## Design System
 

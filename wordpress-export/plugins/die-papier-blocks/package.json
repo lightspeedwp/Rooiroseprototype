@@ -1,6 +1,6 @@
 {
   "name": "die-papier-blocks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Custom Gutenberg blocks and functionality for Die Papier.",
   "author": "Die Papier Development Team",
   "license": "UNLICENSED",
@@ -14,7 +14,7 @@
     "packages-update": "wp-scripts packages-update"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^29.0.0"
+    "@wordpress/scripts": "^38.0.1"
   },
   "dependencies": {
     "@wordpress/blocks": "^13.0.0",
@@ -23,5 +23,8 @@
     "@wordpress/element": "^6.0.0",
     "@wordpress/i18n": "^5.0.0",
     "@wordpress/interactivity": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22.22.2"
   }
 }

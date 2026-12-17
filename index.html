@@ -44,10 +44,18 @@ DeadPort.prototype={
 };
 function DeadChannel(){this.port1=new DeadPort();this.port2=new DeadPort();}
 
-// LEVEL 5: Delete and replace globals (non-configurable)
-try{delete window.MessageChannel;delete window.MessagePort;}catch(e){}
-Object.defineProperty(window,"MessageChannel",{value:DeadChannel,writable:false,configurable:false});
-Object.defineProperty(window,"MessagePort",{value:DeadPort,writable:false,configurable:false});
+// Detect iframe mode early (used by the global replacement below)
+var isIframe=false;
+try{isIframe=window.self!==window.top;}catch(e){isIframe=true;}
+
+// LEVEL 5: Delete and replace globals (non-configurable) - iframe only.
+// React 18's scheduler relies on MessageChannel, so replacing it in a normal
+// browser leaves the app mounted but never rendered.
+if(isIframe){
+  try{delete window.MessageChannel;delete window.MessagePort;}catch(e){}
+  Object.defineProperty(window,"MessageChannel",{value:DeadChannel,writable:false,configurable:false});
+  Object.defineProperty(window,"MessagePort",{value:DeadPort,writable:false,configurable:false});
+}
 
 // LEVEL 6: Event listeners (capture phase, highest priority)
 window.addEventListener("error",function(e){if(match(e.message||e.error&&e.error.message))e.stopImmediatePropagation();},true);
@@ -58,9 +66,6 @@ window.Sentry={captureException:function(){},captureMessage:function(){},init:fu
 window.Bugsnag={notify:function(){},start:function(){}};
 
 // Detect iframe mode
-var isIframe=false;
-try{isIframe=window.self!==window.top;}catch(e){isIframe=true;}
-
 if(isIframe){
   document.documentElement.className="figma-iframe";
   window.__FIGMA_IFRAME_MODE__=true;
@@ -144,27 +149,8 @@ if(isIframe){
       </div>
     </div>
     
-    <!-- Conditional script loading -->
-    <script>
-      (function() {
-        'use strict';
-        
-        // Only load React if NOT in iframe
-        if (window.__FIGMA_IFRAME_MODE__ === true) {
-          console.log('[v12.0] Iframe detected - React loading blocked');
-          return;
-        }
-        
-        // Safe to load React in normal browser
-        console.log('[v12.0] Loading React app...');
-        var script = document.createElement('script');
-        script.type = 'module';
-        script.src = '/src/main.tsx';
-        script.onerror = function(e) {
-          console.error('[v12.0] Failed to load React:', e);
-        };
-        document.body.appendChild(script);
-      })();
-    </script>
+    <!-- App entry (Vite rewrites this to the built bundle; entry.ts only
+         loads the app outside the Figma iframe) -->
+    <script type="module" src="/src/entry.ts"></script>
   </body>
 </html>
