@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Validated light/dark opacity values (0.05-0.25 light, 0.5-0.8 dark)
 
 ### Changed
+- **WordPress packages** (2026-12-17) — `@wordpress/blocks` 17, `@wordpress/components` 45, `@wordpress/element` 10, `@wordpress/i18n` 7 and `@wordpress/interactivity` 8 in `wordpress-export/plugins/die-papier-blocks`; plugin version 1.0.2
 - **Footer Logo Size** — Tripled logo size across all breakpoints (2026-03-16)
   - Mobile: 36px → 108px (h-9 → h-[108px])
   - Desktop: 40px → 120px (h-10 → h-[120px])
